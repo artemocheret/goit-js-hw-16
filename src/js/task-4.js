@@ -1,23 +1,28 @@
 class StringBuilder {
-  constructor(baseString) {
-    this._value = baseString;
+  #value;
+
+  constructor(initialValue) {
+    this.#value = initialValue;
   }
 
   get value() {
-    return this._value;
+    return this.#value;
   }
 
   append(str) {
-    this._value += str;
+    this.#value += str;
+    return this;
   }
 
   prepend(str) {
-    this._value = str + this._value;
+    this.#value = str + this.#value;
+    return this;
   }
 
   pad(str) {
-    this.prepend(str);
     this.append(str);
+    this.prepend(str);
+    return this;
   }
 }
 
