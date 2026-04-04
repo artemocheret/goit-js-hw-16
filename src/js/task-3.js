@@ -13,6 +13,7 @@ class Storage {
 
   removeItem(item) {
     const itemIndex = this.items.indexOf(item);
+    this.items.splice(itemIndex, 1);
   }
 }
 
